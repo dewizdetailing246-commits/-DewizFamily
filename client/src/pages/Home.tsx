@@ -3,96 +3,88 @@ import { useState } from "react";
 
 const SERVICES = [
   {
-    name: "Graphene Spray Coating",
-    description: "Advanced protective coating with graphene technology for long-lasting shine and protection",
-    duration: "4 hrs",
-    regular: 300,
-    large: 350,
-    category: "Premium Coatings"
-  },
-  {
-    name: "Ceramic Spray Coating",
-    description: "Professional ceramic coating for enhanced durability and water beading",
-    duration: "4 hrs",
-    regular: 300,
-    large: 350,
-    category: "Premium Coatings"
-  },
-  {
     name: "Full Valet",
-    description: "Complete interior and exterior detailing service for comprehensive vehicle restoration",
-    duration: "4 hrs",
-    regular: 350,
-    large: 400,
+    description: "Wash, Vacuum, Polish, Wax, Interior valet, Enhance Headlights. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (price based on 5 seat vehicles)",
+    duration: "Full Service",
+    regular: 300,
+    large: 350,
     category: "Full Service"
   },
   {
     name: "Interior Valet",
-    description: "Professional interior cleaning including seats, carpets, and all surfaces",
-    duration: "4 hrs",
+    description: "Clean seats and Roof lining and carpets. Use of a steamer and apply a protectant to the dash and door panels. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (price based on 5 seat vehicles)",
+    duration: "Interior",
     regular: 200,
-    large: 250,
+    large: 200,
     category: "Interior"
   },
   {
     name: "Clean Vehicle Seats",
-    description: "Deep cleaning and conditioning of all vehicle seats",
-    duration: "4 hrs",
+    description: "Clean Vehicle seats (based on 5 seat vehicles).",
+    duration: "Interior",
     regular: 150,
-    large: 180,
+    large: 150,
     category: "Interior"
   },
   {
     name: "Sanitize Vehicle Interior",
-    description: "Professional sanitization of all interior surfaces",
-    duration: "1 hr 30 mins",
+    description: "Sanitize vehicle interior. Includes all panels, seats, headliner (roof), carpets and flooring and surrounding pockets.",
+    duration: "Interior",
     regular: 100,
-    large: 120,
+    large: 100,
     category: "Interior"
   },
   {
     name: "Polish",
-    description: "Professional paint polishing to restore shine and remove imperfections",
-    duration: "4 hrs",
-    regular: 120,
-    large: 150,
+    description: "Starting Price. Note this is only an estimate as vehicle condition must be viewed before final agreed price.",
+    duration: "Exterior",
+    regular: 95,
+    large: 120,
     category: "Exterior"
   },
   {
     name: "Headlight Restoration",
-    description: "Restore clarity and brightness to oxidized headlights",
-    duration: "1 hr",
-    regular: 50,
-    large: 50,
+    description: "Remove external oxidation and add shine. Level of results vary based on age and condition of headlights.",
+    duration: "Exterior",
+    regular: 25,
+    large: 25,
     category: "Exterior"
   },
   {
     name: "Wash, Vacuum, Wax",
-    description: "Complete exterior wash, interior vacuum, and protective wax application",
-    duration: "2 hrs",
-    regular: 60,
-    large: 75,
+    description: "External Wash + Vacuum + Apply protectant to dash and door trim protect paint with a wax.",
+    duration: "Standard",
+    regular: 40,
+    large: 60,
     category: "Standard"
   },
   {
     name: "Wash & Vacuum",
-    description: "Exterior wash and interior vacuum cleaning",
-    duration: "1 hr 30 mins",
-    regular: 40,
-    large: 50,
+    description: "External Wash + Vacuum + Apply protectant to dash and door trim.",
+    duration: "Standard",
+    regular: 25,
+    large: 35,
+    category: "Standard"
+  },
+  {
+    name: "Vacuum",
+    description: "Vacuum interior.",
+    duration: "Standard",
+    regular: 10,
+    large: 15,
     category: "Standard"
   },
   {
     name: "External Wash",
-    description: "Professional exterior wash and dry",
-    duration: "1 hr 30 mins",
-    regular: 30,
-    large: 40,
+    description: "Vehicle pressure washed including under fenders. Washed with car soap. Rinsed, dried. Apply tyre shine to tyres.",
+    duration: "Standard",
+    regular: 15,
+    large: 20,
     category: "Standard"
   }
 ];
 
-const SERVICE_CATEGORIES = ["All", "Premium Coatings", "Full Service", "Interior", "Exterior", "Standard"];
+const SERVICE_CATEGORIES = ["All", "Full Service", "Interior", "Exterior", "Standard"];
 
 const GALLERY_IMAGES = [
   { url: "/manus-storage/dewiz_vehicle_01_red_isuzu_65840bc0.webp", alt: "Red Isuzu" },
