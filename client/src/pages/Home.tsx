@@ -190,7 +190,7 @@ export default function Home() {
                   Location-Based Service
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location with state-of-the-art equipment.
+                  Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location.
                 </p>
               </div>
               <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
