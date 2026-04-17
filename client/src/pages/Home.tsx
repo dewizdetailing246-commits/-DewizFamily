@@ -8,7 +8,7 @@ const SERVICES = [
     duration: "Premium",
     regular: 300,
     large: 300,
-    category: "Premium Coatings"
+    category: "Coatings"
   },
   {
     name: "Ceramic Spray Coating",
@@ -16,7 +16,7 @@ const SERVICES = [
     duration: "Premium",
     regular: 300,
     large: 300,
-    category: "Premium Coatings"
+    category: "Coatings"
   },
   {
     name: "Full Valet",
@@ -92,7 +92,7 @@ const SERVICES = [
   }
 ];
 
-const SERVICE_CATEGORIES = ["All", "Premium Coatings", "Full Service", "Interior", "Exterior", "Standard"];
+const SERVICE_CATEGORIES = ["All", "Coatings", "Full Service", "Interior", "Exterior", "Standard"];
 
 const GALLERY_IMAGES = [
   { url: "/manus-storage/dewiz_vehicle_01_red_isuzu_65840bc0.webp", alt: "Red Isuzu" },
