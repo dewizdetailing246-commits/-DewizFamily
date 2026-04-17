@@ -1,19 +1,98 @@
-import { Menu, X, MapPin, Phone, Mail, Facebook } from "lucide-react";
+import { Menu, X, MapPin, Phone, Mail, Facebook, ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 const SERVICES = [
-  { name: "Graphene Spray Coating", price: 300, duration: "4 hrs" },
-  { name: "Ceramic Spray Coating", price: 300, duration: "4 hrs" },
-  { name: "Full Valet", price: 350, duration: "4 hrs" },
-  { name: "Interior Valet", price: 200, duration: "4 hrs" },
-  { name: "Clean Vehicle Seats", price: 150, duration: "4 hrs" },
-  { name: "Sanitize Vehicle Interior", price: 100, duration: "1 hr 30 mins" },
-  { name: "Polish", price: 120, duration: "4 hrs" },
-  { name: "Headlight Restoration", price: 50, duration: "1 hr" },
-  { name: "Wash, Vacuum, Wax", price: 60, duration: "2 hrs" },
-  { name: "Wash & Vacuum", price: 40, duration: "1 hr 30 mins" },
-  { name: "External Wash", price: 30, duration: "1 hr 30 mins" },
+  {
+    name: "Graphene Spray Coating",
+    description: "Advanced protective coating with graphene technology for long-lasting shine and protection",
+    duration: "4 hrs",
+    regular: 300,
+    large: 350,
+    category: "Premium Coatings"
+  },
+  {
+    name: "Ceramic Spray Coating",
+    description: "Professional ceramic coating for enhanced durability and water beading",
+    duration: "4 hrs",
+    regular: 300,
+    large: 350,
+    category: "Premium Coatings"
+  },
+  {
+    name: "Full Valet",
+    description: "Complete interior and exterior detailing service for comprehensive vehicle restoration",
+    duration: "4 hrs",
+    regular: 350,
+    large: 400,
+    category: "Full Service"
+  },
+  {
+    name: "Interior Valet",
+    description: "Professional interior cleaning including seats, carpets, and all surfaces",
+    duration: "4 hrs",
+    regular: 200,
+    large: 250,
+    category: "Interior"
+  },
+  {
+    name: "Clean Vehicle Seats",
+    description: "Deep cleaning and conditioning of all vehicle seats",
+    duration: "4 hrs",
+    regular: 150,
+    large: 180,
+    category: "Interior"
+  },
+  {
+    name: "Sanitize Vehicle Interior",
+    description: "Professional sanitization of all interior surfaces",
+    duration: "1 hr 30 mins",
+    regular: 100,
+    large: 120,
+    category: "Interior"
+  },
+  {
+    name: "Polish",
+    description: "Professional paint polishing to restore shine and remove imperfections",
+    duration: "4 hrs",
+    regular: 120,
+    large: 150,
+    category: "Exterior"
+  },
+  {
+    name: "Headlight Restoration",
+    description: "Restore clarity and brightness to oxidized headlights",
+    duration: "1 hr",
+    regular: 50,
+    large: 50,
+    category: "Exterior"
+  },
+  {
+    name: "Wash, Vacuum, Wax",
+    description: "Complete exterior wash, interior vacuum, and protective wax application",
+    duration: "2 hrs",
+    regular: 60,
+    large: 75,
+    category: "Standard"
+  },
+  {
+    name: "Wash & Vacuum",
+    description: "Exterior wash and interior vacuum cleaning",
+    duration: "1 hr 30 mins",
+    regular: 40,
+    large: 50,
+    category: "Standard"
+  },
+  {
+    name: "External Wash",
+    description: "Professional exterior wash and dry",
+    duration: "1 hr 30 mins",
+    regular: 30,
+    large: 40,
+    category: "Standard"
+  }
 ];
+
+const SERVICE_CATEGORIES = ["All", "Premium Coatings", "Full Service", "Interior", "Exterior", "Standard"];
 
 const GALLERY_IMAGES = [
   { url: "/manus-storage/dewiz_vehicle_01_red_isuzu_65840bc0.webp", alt: "Red Isuzu" },
@@ -26,6 +105,8 @@ const GALLERY_IMAGES = [
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [expandedService, setExpandedService] = useState<number | null>(null);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -33,35 +114,39 @@ export default function Home() {
     setMobileMenuOpen(false);
   };
 
+  const filteredServices = selectedCategory === "All" 
+    ? SERVICES 
+    : SERVICES.filter(s => s.category === selectedCategory);
+
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#ffffff" }}>
       {/* Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      <nav className="sticky top-0 z-50 shadow-md" style={{ backgroundColor: "#1e3a5f" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <h1 className="text-2xl font-bold text-gray-900">DEWIZ</h1>
-              <p className="text-xs text-gray-600">Auto Detailing</p>
+              <h1 className="text-2xl font-bold text-white">DEWIZ</h1>
+              <p className="text-xs text-gray-300">Auto Detailing</p>
             </div>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
               <button
                 onClick={() => scrollToSection("services")}
-                className="text-gray-700 hover:text-gray-900 font-medium transition"
+                className="text-gray-100 hover:text-white font-medium transition"
               >
                 Services
               </button>
               <button
                 onClick={() => scrollToSection("about")}
-                className="text-gray-700 hover:text-gray-900 font-medium transition"
+                className="text-gray-100 hover:text-white font-medium transition"
               >
                 About
               </button>
               <button
                 onClick={() => scrollToSection("contact")}
-                className="text-gray-700 hover:text-gray-900 font-medium transition"
+                className="text-gray-100 hover:text-white font-medium transition"
               >
                 Contact
               </button>
@@ -69,7 +154,8 @@ export default function Home() {
                 href="https://dewizautodetailing.setmore.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-900 text-white px-6 py-2 rounded-lg hover:bg-gray-800 font-medium transition"
+                className="px-6 py-2 rounded-lg hover:opacity-90 font-medium transition"
+                style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
               >
                 Book Now
               </a>
@@ -78,7 +164,7 @@ export default function Home() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden text-gray-700 hover:text-gray-900"
+              className="md:hidden text-white hover:text-gray-200"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -89,19 +175,19 @@ export default function Home() {
             <div className="md:hidden pb-4 space-y-3">
               <button
                 onClick={() => scrollToSection("services")}
-                className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
+                className="block w-full text-left px-4 py-2 text-gray-100 hover:bg-blue-700 rounded"
               >
                 Services
               </button>
               <button
                 onClick={() => scrollToSection("about")}
-                className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
+                className="block w-full text-left px-4 py-2 text-gray-100 hover:bg-blue-700 rounded"
               >
                 About
               </button>
               <button
                 onClick={() => scrollToSection("contact")}
-                className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
+                className="block w-full text-left px-4 py-2 text-gray-100 hover:bg-blue-700 rounded"
               >
                 Contact
               </button>
@@ -109,7 +195,8 @@ export default function Home() {
                 href="https://dewizautodetailing.setmore.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 font-medium"
+                className="block w-full text-center px-4 py-2 rounded-lg font-medium"
+                style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
               >
                 Book Now
               </a>
@@ -119,9 +206,9 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-20 md:py-32">
+      <section className="relative text-white py-20 md:py-32" style={{ backgroundColor: "#1e3a5f" }}>
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 opacity-10"
           style={{
             backgroundImage:
               'url("data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E)',
@@ -138,7 +225,8 @@ export default function Home() {
             href="https://dewizautodetailing.setmore.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-white text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition shadow-lg"
+            className="inline-block px-8 py-4 rounded-lg font-bold text-lg hover:opacity-90 transition shadow-lg"
+            style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
           >
             Book Now
           </a>
@@ -150,26 +238,89 @@ export default function Home() {
         {/* Services Section */}
         <section id="services" className="py-16 md:py-24 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center" style={{ color: "#1e3a5f" }}>
               Our Services
             </h2>
             <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto text-lg">
               Comprehensive auto detailing solutions tailored to your vehicle's needs
             </p>
+
+            {/* Service Category Filter */}
+            <div className="flex flex-wrap justify-center gap-3 mb-12">
+              {SERVICE_CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-6 py-2 rounded-full font-medium transition ${
+                    selectedCategory === category
+                      ? "text-white shadow-lg"
+                      : "bg-white text-gray-700 border border-gray-300 hover:border-gray-400"
+                  }`}
+                  style={
+                    selectedCategory === category
+                      ? { backgroundColor: "#1e3a5f" }
+                      : {}
+                  }
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            {/* Services Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {SERVICES.map((service, index) => (
+              {filteredServices.map((service, index) => (
                 <div
                   key={index}
-                  className="bg-white rounded-lg shadow-md hover:shadow-lg transition p-6 border border-gray-100"
+                  className="bg-white rounded-lg shadow-md hover:shadow-lg transition border border-gray-200 overflow-hidden"
                 >
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    {service.name}
-                  </h3>
-                  <div className="flex justify-between items-center">
-                    <span className="text-2xl font-bold text-gray-900">
-                      ${service.price}
-                    </span>
-                    <span className="text-sm text-gray-600">{service.duration}</span>
+                  {/* Service Header */}
+                  <div className="p-6 pb-4">
+                    <div className="flex justify-between items-start mb-2">
+                      <h3 className="text-lg font-bold" style={{ color: "#1e3a5f" }}>
+                        {service.name}
+                      </h3>
+                      <span className="text-xs font-semibold px-3 py-1 rounded-full" style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}>
+                        {service.category}
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-4">
+                      {service.description}
+                    </p>
+                    <div className="flex justify-between items-center text-sm text-gray-600 mb-4">
+                      <span>Duration: {service.duration}</span>
+                    </div>
+                  </div>
+
+                  {/* Pricing Section */}
+                  <div className="px-6 pb-6 border-t border-gray-200">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-xs text-gray-600 font-semibold mb-1">Regular Vehicle</p>
+                        <p className="text-2xl font-bold" style={{ color: "#1e3a5f" }}>
+                          ${service.regular}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-gray-600 font-semibold mb-1">Large Vehicle</p>
+                        <p className="text-2xl font-bold" style={{ color: "#1e3a5f" }}>
+                          ${service.large}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Book Button */}
+                  <div className="px-6 pb-6">
+                    <a
+                      href="https://dewizautodetailing.setmore.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full text-center py-2 rounded-lg font-semibold transition hover:opacity-90"
+                      style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
+                    >
+                      Book Service
+                    </a>
                   </div>
                 </div>
               ))}
@@ -180,35 +331,26 @@ export default function Home() {
         {/* About Section */}
         <section id="about" className="py-16 md:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center" style={{ color: "#1e3a5f" }}>
               Why Choose Dewiz
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
-                <div className="text-4xl font-bold text-gray-900 mb-4">📍</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="rounded-lg p-8 border-l-4" style={{ backgroundColor: "#f5f5f5", borderColor: "#d4af37" }}>
+                <div className="text-4xl font-bold mb-4" style={{ color: "#d4af37" }}>📍</div>
+                <h3 className="text-2xl font-bold mb-3" style={{ color: "#1e3a5f" }}>
                   Location-Based Service
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
                   Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location.
                 </p>
               </div>
-              <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
-                <div className="text-4xl font-bold text-gray-900 mb-4">⭐</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
+              <div className="rounded-lg p-8 border-l-4" style={{ backgroundColor: "#f5f5f5", borderColor: "#d4af37" }}>
+                <div className="text-4xl font-bold mb-4" style={{ color: "#d4af37" }}>⭐</div>
+                <h3 className="text-2xl font-bold mb-3" style={{ color: "#1e3a5f" }}>
                   Premium Quality
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
                   We maintain the highest standards of quality and attention to detail. Every vehicle receives meticulous care and professional treatment.
-                </p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
-                <div className="text-4xl font-bold text-gray-900 mb-4">🚗</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                  Fleet & Corporate
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  Specialized in maintaining fleets and corporate vehicles with professional, consistent service every time.
                 </p>
               </div>
             </div>
@@ -218,7 +360,7 @@ export default function Home() {
         {/* Gallery Section */}
         <section id="gallery" className="py-16 md:py-24 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center" style={{ color: "#1e3a5f" }}>
               Our Work
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -242,21 +384,21 @@ export default function Home() {
         {/* Contact Section */}
         <section id="contact" className="py-16 md:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center" style={{ color: "#1e3a5f" }}>
               Get In Touch
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
               {/* Contact Information */}
               <div className="space-y-8">
                 <div className="flex items-start space-x-4">
-                  <Phone className="text-gray-900 flex-shrink-0 mt-1" size={24} />
+                  <Phone className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-1">
+                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
                       Phone
                     </h3>
                     <a
                       href="tel:+1246850690"
-                      className="text-gray-700 hover:text-gray-900 text-lg"
+                      className="text-gray-700 hover:font-semibold text-lg transition"
                     >
                       +1 246 850 6790
                     </a>
@@ -264,14 +406,14 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <Mail className="text-gray-900 flex-shrink-0 mt-1" size={24} />
+                  <Mail className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-1">
+                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
                       Email
                     </h3>
                     <a
                       href="mailto:dewizdetailing246@gmail.com"
-                      className="text-gray-700 hover:text-gray-900 text-lg"
+                      className="text-gray-700 hover:font-semibold text-lg transition"
                     >
                       dewizdetailing246@gmail.com
                     </a>
@@ -279,9 +421,9 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <MapPin className="text-gray-900 flex-shrink-0 mt-1" size={24} />
+                  <MapPin className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-1">
+                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
                       Address
                     </h3>
                     <p className="text-gray-700 text-lg">
@@ -291,18 +433,18 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <Facebook className="text-gray-900 flex-shrink-0 mt-1" size={24} />
+                  <Facebook className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
                   <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-1">
+                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
                       Follow Us
                     </h3>
                     <a
                       href="https://www.facebook.com/dewiz246/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-700 hover:text-gray-900 text-lg"
+                      className="text-gray-700 hover:font-semibold transition"
                     >
-                      Facebook Page
+                      Dewiz Auto Detailing
                     </a>
                   </div>
                 </div>
@@ -311,11 +453,11 @@ export default function Home() {
               {/* Google Map */}
               <div className="rounded-lg overflow-hidden shadow-lg h-96">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3779.5234567890!2d-59.5432!3d13.1939!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c4c1234567890ab%3A0x1234567890abcdef!2s6th%20Ave%20Austin%20Drive%2C%20Eden%20Lodge%2C%20Saint%20Michael%2C%20Barbados!5e0!3m2!1sen!2sbb!4v1234567890"
                   width="100%"
                   height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
+                  frameBorder={0}
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3786.7558088895!2d-59.54909!3d13.19456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c42c8d8c8d8c8d9%3A0x8d8d8d8d8d8d8d8d!2s6th%20Ave%20Austin%20Drive%2C%20Eden%20Lodge%2C%20Saint%20Michael%2C%20Barbados!5e0!3m2!1sen!2sbb!4v1234567890"
+                  allowFullScreen={true}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
@@ -326,9 +468,11 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-8">
+      <footer className="py-8 text-white" style={{ backgroundColor: "#1e3a5f" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p>&copy; 2026 Dewiz Auto Detailing. All rights reserved.</p>
+          <p className="text-gray-300">
+            &copy; 2026 Dewiz Auto Detailing. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>
