@@ -3,6 +3,22 @@ import { useState } from "react";
 
 const SERVICES = [
   {
+    name: "Graphene Spray Coating",
+    description: "Transform your surfaces with our advanced graphene spray coating, offering unparalleled protection against UV rays, dirt, and scratches. Experience long-lasting durability and a stunning glossy finish that keeps your surfaces looking brand new!",
+    duration: "Premium",
+    regular: 300,
+    large: 300,
+    category: "Premium Coatings"
+  },
+  {
+    name: "Ceramic Spray Coating",
+    description: "Transform your vehicle's shine with our ceramic spray coating—ultimate protection, unmatched gloss! Easy application for a long-lasting, showroom finish that turns heads on every drive.",
+    duration: "Premium",
+    regular: 300,
+    large: 300,
+    category: "Premium Coatings"
+  },
+  {
     name: "Full Valet",
     description: "Wash, Vacuum, Polish, Wax, Interior valet, Enhance Headlights. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (price based on 5 seat vehicles)",
     duration: "Full Service",
@@ -20,7 +36,7 @@ const SERVICES = [
   },
   {
     name: "Clean Vehicle Seats",
-    description: "Clean Vehicle seats (based on 5 seat vehicles).",
+    description: "Clean Vehicle seats. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (based on 5 seat vehicles).",
     duration: "Interior",
     regular: 150,
     large: 150,
@@ -46,8 +62,8 @@ const SERVICES = [
     name: "Headlight Restoration",
     description: "Remove external oxidation and add shine. Level of results vary based on age and condition of headlights.",
     duration: "Exterior",
-    regular: 25,
-    large: 25,
+    regular: 50,
+    large: 50,
     category: "Exterior"
   },
   {
@@ -62,29 +78,21 @@ const SERVICES = [
     name: "Wash & Vacuum",
     description: "External Wash + Vacuum + Apply protectant to dash and door trim.",
     duration: "Standard",
-    regular: 25,
-    large: 35,
-    category: "Standard"
-  },
-  {
-    name: "Vacuum",
-    description: "Vacuum interior.",
-    duration: "Standard",
-    regular: 10,
-    large: 15,
+    regular: 30,
+    large: 40,
     category: "Standard"
   },
   {
     name: "External Wash",
     description: "Vehicle pressure washed including under fenders. Washed with car soap. Rinsed, dried. Apply tyre shine to tyres.",
     duration: "Standard",
-    regular: 15,
-    large: 20,
+    regular: 20,
+    large: 30,
     category: "Standard"
   }
 ];
 
-const SERVICE_CATEGORIES = ["All", "Full Service", "Interior", "Exterior", "Standard"];
+const SERVICE_CATEGORIES = ["All", "Premium Coatings", "Full Service", "Interior", "Exterior", "Standard"];
 
 const GALLERY_IMAGES = [
   { url: "/manus-storage/dewiz_vehicle_01_red_isuzu_65840bc0.webp", alt: "Red Isuzu" },
