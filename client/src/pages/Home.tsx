@@ -132,7 +132,7 @@ export default function Home() {
             DEWIZ AUTO DETAILING
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Professional Mobile Auto Detailing & Hand Car Wash Service
+            Professional Auto Detailing & Hand Car Wash Service
           </p>
           <a
             href="https://dewizautodetailing.setmore.com/"
@@ -185,21 +185,21 @@ export default function Home() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
-                <div className="text-4xl font-bold text-gray-900 mb-4">📱</div>
+                <div className="text-4xl font-bold text-gray-900 mb-4">📍</div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                  Mobile Service
+                  Location-Based Service
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  We bring professional detailing directly to your location. No need to travel—we come to you for ultimate convenience.
+                  Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location with state-of-the-art equipment.
                 </p>
               </div>
               <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
-                <div className="text-4xl font-bold text-gray-900 mb-4">💧</div>
+                <div className="text-4xl font-bold text-gray-900 mb-4">⭐</div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-3">
-                  Own Water & Power
+                  Premium Quality
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  We supply our own water and power, ensuring consistent quality and reliability regardless of your location.
+                  We maintain the highest standards of quality and attention to detail. Every vehicle receives meticulous care and professional treatment.
                 </p>
               </div>
               <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
