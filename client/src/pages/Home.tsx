@@ -5,7 +5,7 @@ const SERVICES = [
   {
     name: "Graphene Spray Coating",
     description: "Transform your surfaces with our advanced graphene spray coating, offering unparalleled protection against UV rays, dirt, and scratches. Experience long-lasting durability and a stunning glossy finish that keeps your surfaces looking brand new!",
-    duration: "Premium",
+    duration: "4 hrs",
     regular: 300,
     large: 300,
     category: "Coatings"
@@ -13,7 +13,7 @@ const SERVICES = [
   {
     name: "Ceramic Spray Coating",
     description: "Transform your vehicle's shine with our ceramic spray coating—ultimate protection, unmatched gloss! Easy application for a long-lasting, showroom finish that turns heads on every drive.",
-    duration: "Premium",
+    duration: "4 hrs",
     regular: 300,
     large: 300,
     category: "Coatings"
@@ -21,7 +21,7 @@ const SERVICES = [
   {
     name: "Full Valet",
     description: "Wash, Vacuum, Polish, Wax, Interior valet, Enhance Headlights. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (price based on 5 seat vehicles)",
-    duration: "Full Service",
+    duration: "4 hrs",
     regular: 300,
     large: 350,
     category: "Full Service"
@@ -29,7 +29,7 @@ const SERVICES = [
   {
     name: "Interior Valet",
     description: "Clean seats and Roof lining and carpets. Use of a steamer and apply a protectant to the dash and door panels. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (price based on 5 seat vehicles)",
-    duration: "Interior",
+    duration: "4 hrs",
     regular: 200,
     large: 200,
     category: "Interior"
@@ -37,7 +37,7 @@ const SERVICES = [
   {
     name: "Clean Vehicle Seats",
     description: "Clean Vehicle seats. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (based on 5 seat vehicles).",
-    duration: "Interior",
+    duration: "4 hrs",
     regular: 150,
     large: 150,
     category: "Interior"
@@ -45,7 +45,7 @@ const SERVICES = [
   {
     name: "Sanitize Vehicle Interior",
     description: "Sanitize vehicle interior. Includes all panels, seats, headliner (roof), carpets and flooring and surrounding pockets.",
-    duration: "Interior",
+    duration: "1 hr 30 mins",
     regular: 100,
     large: 100,
     category: "Interior"
@@ -53,7 +53,7 @@ const SERVICES = [
   {
     name: "Polish",
     description: "Starting Price. Note this is only an estimate as vehicle condition must be viewed before final agreed price.",
-    duration: "Exterior",
+    duration: "4 hrs",
     regular: 95,
     large: 120,
     category: "Correction"
@@ -61,7 +61,7 @@ const SERVICES = [
   {
     name: "Headlight Restoration",
     description: "Remove external oxidation and add shine. Level of results vary based on age and condition of headlights.",
-    duration: "Exterior",
+    duration: "1 hr",
     regular: 50,
     large: 50,
     category: "Correction"
@@ -69,7 +69,7 @@ const SERVICES = [
   {
     name: "Wash, Vacuum, Wax",
     description: "External Wash + Vacuum + Apply protectant to dash and door trim protect paint with a wax.",
-    duration: "Standard",
+    duration: "2 hrs",
     regular: 40,
     large: 60,
     category: "Standard"
@@ -77,7 +77,7 @@ const SERVICES = [
   {
     name: "Wash & Vacuum",
     description: "External Wash + Vacuum + Apply protectant to dash and door trim.",
-    duration: "Standard",
+    duration: "1 hr 30 mins",
     regular: 30,
     large: 40,
     category: "Standard"
@@ -85,7 +85,7 @@ const SERVICES = [
   {
     name: "External Wash",
     description: "Vehicle pressure washed including under fenders. Washed with car soap. Rinsed, dried. Apply tyre shine to tyres.",
-    duration: "Standard",
+    duration: "1 hr 30 mins",
     regular: 20,
     large: 30,
     category: "Standard"
