@@ -8,7 +8,8 @@ const SERVICES = [
     duration: "4 hrs",
     regular: 300,
     large: 300,
-    category: "Coatings"
+    category: "Coatings",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=b90d8d6c-944f-49e3-8137-9afba1493109&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Ceramic Spray Coating",
@@ -16,7 +17,8 @@ const SERVICES = [
     duration: "4 hrs",
     regular: 300,
     large: 300,
-    category: "Coatings"
+    category: "Coatings",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=d053c7e0-da96-47bf-949f-ad0b3fe63d30&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Full Valet",
@@ -24,7 +26,8 @@ const SERVICES = [
     duration: "4 hrs",
     regular: 300,
     large: 350,
-    category: "Full Service"
+    category: "Full Service",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=sa61c690d5fef0e017ea50ee9b81779f67df48f06&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Interior Valet",
@@ -32,7 +35,8 @@ const SERVICES = [
     duration: "4 hrs",
     regular: 200,
     large: 200,
-    category: "Interior"
+    category: "Interior",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=s384085109b64dcb3a5c4a4ab74a5604a3718c1a1&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Clean Vehicle Seats",
@@ -40,7 +44,8 @@ const SERVICES = [
     duration: "4 hrs",
     regular: 150,
     large: 150,
-    category: "Interior"
+    category: "Interior",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=se366bf3b6fbc8b6c32e015a531d48cfcee755e30&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Sanitize Vehicle Interior",
@@ -48,7 +53,8 @@ const SERVICES = [
     duration: "1 hr 30 mins",
     regular: 100,
     large: 100,
-    category: "Interior"
+    category: "Interior",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=831dfcd1-626c-44b0-8b3e-4d6b10fd93a0&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Polish",
@@ -56,7 +62,8 @@ const SERVICES = [
     duration: "4 hrs",
     regular: 95,
     large: 120,
-    category: "Correction"
+    category: "Correction",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=9c9e0a22-673a-4db5-94fa-97a84bd1c526&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Headlight Restoration",
@@ -64,7 +71,8 @@ const SERVICES = [
     duration: "1 hr",
     regular: 50,
     large: 50,
-    category: "Correction"
+    category: "Correction",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=b6b2784b-8f9f-43cd-9445-417e7386635c&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Wash, Vacuum, Wax",
@@ -72,7 +80,8 @@ const SERVICES = [
     duration: "2 hrs",
     regular: 40,
     large: 60,
-    category: "Standard"
+    category: "Standard",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=94f59e09-8dc4-4fa5-bb1a-ce1eea4a89cd&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "Wash & Vacuum",
@@ -80,7 +89,8 @@ const SERVICES = [
     duration: "1 hr 30 mins",
     regular: 30,
     large: 40,
-    category: "Standard"
+    category: "Standard",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=feeb32d6-9e5b-4993-a430-147040ad82be&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   },
   {
     name: "External Wash",
@@ -88,7 +98,8 @@ const SERVICES = [
     duration: "1 hr 30 mins",
     regular: 20,
     large: 30,
-    category: "Standard"
+    category: "Standard",
+    bookingUrl: "https://dewizautodetailing.setmore.com/book?step=additional-products&products=906cbe8c-6398-437c-a870-685bec357ea1&type=service&staff=rd6f9d77cee5b3ef7b6dd85393290d97366c8232e-d&staffSelected=false"
   }
 ];
 
@@ -327,7 +338,7 @@ export default function Home() {
                 </div>
 
                 <a 
-                  href="https://dewizautodetailing.setmore.com/"
+                  href={service.bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full block text-center px-4 py-2 bg-amber-400 text-gray-900 font-semibold rounded hover:bg-amber-500 transition"
