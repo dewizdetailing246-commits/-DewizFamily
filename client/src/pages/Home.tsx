@@ -56,7 +56,7 @@ const SERVICES = [
     duration: "Exterior",
     regular: 95,
     large: 120,
-    category: "Exterior"
+    category: "Correction"
   },
   {
     name: "Headlight Restoration",
@@ -64,7 +64,7 @@ const SERVICES = [
     duration: "Exterior",
     regular: 50,
     large: 50,
-    category: "Exterior"
+    category: "Correction"
   },
   {
     name: "Wash, Vacuum, Wax",
@@ -92,7 +92,7 @@ const SERVICES = [
   }
 ];
 
-const SERVICE_CATEGORIES = ["All", "Coatings", "Full Service", "Interior", "Exterior", "Standard"];
+const SERVICE_CATEGORIES = ["All", "Coatings", "Full Service", "Interior", "Correction", "Standard"];
 
 const GALLERY_IMAGES = [
   { url: "/manus-storage/dewiz_vehicle_01_red_isuzu_65840bc0.webp", alt: "Red Isuzu" },
