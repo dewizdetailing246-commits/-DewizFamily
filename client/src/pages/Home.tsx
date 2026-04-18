@@ -1,5 +1,5 @@
-import { Menu, X, MapPin, Phone, Mail, Facebook, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
 const SERVICES = [
   {
@@ -106,6 +106,7 @@ const GALLERY_IMAGES = [
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [darkMode, setDarkMode] = useState(false);
 
   const filteredServices = selectedCategory === "All" 
     ? SERVICES 
@@ -119,10 +120,19 @@ export default function Home() {
     }
   };
 
+  // Color scheme based on dark mode
+  const bgClass = darkMode ? "bg-gray-900" : "bg-white";
+  const textClass = darkMode ? "text-white" : "text-gray-900";
+  const cardBgClass = darkMode ? "bg-gray-800" : "bg-white";
+  const cardBorderClass = darkMode ? "border-gray-700" : "border-gray-200";
+  const navBgClass = darkMode ? "from-gray-800 to-gray-900" : "from-[#1a3a52] to-[#2d5a7b]";
+  const textSecondaryClass = darkMode ? "text-gray-300" : "text-gray-600";
+  const buttonHoverClass = darkMode ? "hover:bg-amber-600" : "hover:bg-amber-500";
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className={`min-h-screen ${bgClass} transition-colors duration-300`}>
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] shadow-lg">
+      <nav className={`sticky top-0 z-50 bg-gradient-to-r ${navBgClass} shadow-lg transition-colors duration-300`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
@@ -158,51 +168,68 @@ export default function Home() {
               >
                 Contact
               </button>
+              {/* Dark Mode Toggle */}
+              <button
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 rounded-lg bg-white/20 hover:bg-white/30 transition text-white"
+                title={darkMode ? "Light Mode" : "Dark Mode"}
+              >
+                {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
               <a 
-                href="https://dewizautodetailing.setmore.com/" 
-                target="_blank" 
+                href="https://dewizautodetailing.setmore.com/"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold px-6 py-2 rounded-lg transition"
+                className="px-6 py-2 bg-amber-400 text-gray-900 font-semibold rounded-lg hover:bg-amber-500 transition"
               >
                 Book Now
               </a>
             </div>
 
-            {/* Mobile Menu Button */}
-            <button 
-              className="md:hidden text-white"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            {/* Mobile Menu Button and Dark Mode Toggle */}
+            <div className="md:hidden flex items-center gap-4">
+              <button
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 rounded-lg bg-white/20 hover:bg-white/30 transition text-white"
+                title={darkMode ? "Light Mode" : "Dark Mode"}
+              >
+                {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="text-white"
+              >
+                ☰
+              </button>
+            </div>
           </div>
 
-          {/* Mobile Navigation */}
+          {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden pb-4 space-y-2">
               <button 
                 onClick={() => scrollToSection("services")}
-                className="block w-full text-left px-4 py-2 text-white hover:bg-blue-700 rounded"
+                className="block w-full text-left text-white hover:text-amber-300 py-2"
               >
                 Services
               </button>
               <button 
                 onClick={() => scrollToSection("about")}
-                className="block w-full text-left px-4 py-2 text-white hover:bg-blue-700 rounded"
+                className="block w-full text-left text-white hover:text-amber-300 py-2"
               >
                 About
               </button>
               <button 
                 onClick={() => scrollToSection("contact")}
-                className="block w-full text-left px-4 py-2 text-white hover:bg-blue-700 rounded"
+                className="block w-full text-left text-white hover:text-amber-300 py-2"
               >
                 Contact
               </button>
               <a 
-                href="https://dewizautodetailing.setmore.com/" 
-                target="_blank" 
+                href="https://dewizautodetailing.setmore.com/"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full text-center bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold px-4 py-2 rounded transition"
+                className="block w-full text-center px-6 py-2 bg-amber-400 text-gray-900 font-semibold rounded-lg hover:bg-amber-500 transition"
               >
                 Book Now
               </a>
@@ -212,33 +239,46 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 right-10 w-40 h-40 bg-amber-400 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 left-10 w-40 h-40 bg-amber-300 rounded-full blur-3xl"></div>
-        </div>
-        
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">DEWIZ AUTO DETAILING</h1>
-          <p className="text-xl md:text-2xl text-amber-300 mb-8 font-light">Auto Detailing Service</p>
-          <a 
-            href="https://dewizautodetailing.setmore.com/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-block bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold px-8 py-4 rounded-lg text-lg transition transform hover:scale-105"
-          >
-            Book Now
-          </a>
+      <section className={`${bgClass} transition-colors duration-300 pt-20 pb-20`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+            {/* Left: Brand Logo */}
+            <div className="flex-1 flex justify-center">
+              <img 
+                src="/manus-storage/20221022_142215(1)_aca10989.png" 
+                alt="Dewiz Auto Detailing Brand Logo" 
+                className="max-w-sm w-full h-auto"
+              />
+            </div>
+
+            {/* Right: Hero Text */}
+            <div className="flex-1 text-center md:text-left">
+              <h1 className={`text-5xl md:text-6xl font-bold mb-4 ${textClass}`}>
+                DEWIZ AUTO DETAILING
+              </h1>
+              <p className={`text-2xl md:text-3xl mb-8 ${darkMode ? "text-amber-300" : "text-amber-500"}`}>
+                Auto Detailing Service
+              </p>
+              <a 
+                href="https://dewizautodetailing.setmore.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 py-4 bg-amber-400 text-gray-900 font-bold text-lg rounded-lg hover:bg-amber-500 transition transform hover:scale-105"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 bg-gray-50">
+      <section id="services" className={`${darkMode ? "bg-gray-800" : "bg-gray-50"} py-20 transition-colors duration-300`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#1a3a52] mb-4">Our Services</h2>
-            <p className="text-gray-600 text-lg">Comprehensive auto detailing solutions tailored to your vehicle's needs</p>
-          </div>
+          <h2 className={`text-4xl font-bold text-center mb-4 ${textClass}`}>Our Services</h2>
+          <p className={`text-center mb-12 ${textSecondaryClass}`}>
+            Comprehensive auto detailing solutions tailored to your vehicle's needs
+          </p>
 
           {/* Category Filter */}
           <div className="flex flex-wrap justify-center gap-3 mb-12">
@@ -248,8 +288,10 @@ export default function Home() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-6 py-2 rounded-full font-semibold transition ${
                   selectedCategory === category
-                    ? "bg-[#1a3a52] text-white"
-                    : "bg-white text-[#1a3a52] border-2 border-[#1a3a52] hover:bg-[#1a3a52] hover:text-white"
+                    ? "bg-amber-400 text-gray-900"
+                    : darkMode
+                    ? "bg-gray-700 text-white hover:bg-gray-600"
+                    : "bg-white text-gray-900 border-2 border-amber-400 hover:bg-amber-50"
                 }`}
               >
                 {category}
@@ -258,43 +300,40 @@ export default function Home() {
           </div>
 
           {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredServices.map((service, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition overflow-hidden border-t-4 border-amber-400">
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xl font-bold text-[#1a3a52]">{service.name}</h3>
-                    <span className="bg-amber-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
-                      {service.category}
-                    </span>
-                  </div>
-                  
-                  <p className="text-gray-600 text-sm mb-4">{service.description}</p>
-                  
-                  <div className="mb-4 pb-4 border-b border-gray-200">
-                    <p className="text-sm font-semibold text-[#1a3a52]">Duration: {service.duration}</p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div>
-                      <p className="text-xs text-gray-500 mb-1">Regular Vehicle</p>
-                      <p className="text-2xl font-bold text-[#1a3a52]">${service.regular}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500 mb-1">Large Vehicle</p>
-                      <p className="text-2xl font-bold text-[#1a3a52]">${service.large}</p>
-                    </div>
-                  </div>
-
-                  <a 
-                    href="https://dewizautodetailing.setmore.com/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="w-full bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] hover:from-[#2d5a7b] hover:to-[#1a3a52] text-white font-bold py-3 rounded-lg transition text-center"
-                  >
-                    Book Service
-                  </a>
+              <div 
+                key={index}
+                className={`${cardBgClass} border-t-4 border-amber-400 rounded-lg shadow-lg p-6 transition-transform hover:scale-105 ${darkMode ? "border-gray-700" : "border-gray-200"}`}
+              >
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className={`text-xl font-bold ${textClass}`}>{service.name}</h3>
+                  <span className="bg-amber-400 text-gray-900 px-3 py-1 rounded-full text-sm font-semibold">
+                    {service.category}
+                  </span>
                 </div>
+                <p className={`${textSecondaryClass} mb-4 text-sm`}>{service.description}</p>
+                <p className={`text-sm mb-4 ${textSecondaryClass}`}>Duration: {service.duration}</p>
+                
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  <div>
+                    <p className={`text-xs ${textSecondaryClass} mb-1`}>Regular Vehicle</p>
+                    <p className={`text-2xl font-bold ${textClass}`}>${service.regular}</p>
+                  </div>
+                  <div>
+                    <p className={`text-xs ${textSecondaryClass} mb-1`}>Large Vehicle</p>
+                    <p className={`text-2xl font-bold ${textClass}`}>${service.large}</p>
+                  </div>
+                </div>
+
+                <a 
+                  href="https://dewizautodetailing.setmore.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full block text-center px-4 py-2 bg-amber-400 text-gray-900 font-semibold rounded hover:bg-amber-500 transition"
+                >
+                  Book Service
+                </a>
               </div>
             ))}
           </div>
@@ -302,39 +341,36 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-[#1a3a52] mb-12 text-center">Why Choose Dewiz</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-br from-[#1a3a52] to-[#2d5a7b] text-white p-8 rounded-lg shadow-lg">
+      <section id="about" className={`${bgClass} py-20 transition-colors duration-300`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className={`text-4xl font-bold text-center mb-12 ${textClass}`}>Why Choose Dewiz</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className={`${cardBgClass} p-8 rounded-lg shadow-lg ${darkMode ? "border border-gray-700" : ""}`}>
               <div className="text-4xl mb-4">📍</div>
-              <h3 className="text-2xl font-bold mb-3">Location-Based Service</h3>
-              <p className="text-gray-100">Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location.</p>
+              <h3 className={`text-2xl font-bold mb-4 ${textClass}`}>Location-Based Service</h3>
+              <p className={textSecondaryClass}>
+                Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location.
+              </p>
             </div>
-
-            <div className="bg-gradient-to-br from-amber-400 to-amber-500 text-gray-900 p-8 rounded-lg shadow-lg">
+            <div className={`${cardBgClass} p-8 rounded-lg shadow-lg ${darkMode ? "border border-gray-700" : ""}`}>
               <div className="text-4xl mb-4">⭐</div>
-              <h3 className="text-2xl font-bold mb-3">Premium Quality</h3>
-              <p className="text-gray-800">We maintain the highest standards of quality and attention to detail. Every vehicle receives meticulous care and professional treatment.</p>
+              <h3 className={`text-2xl font-bold mb-4 ${textClass}`}>Premium Quality</h3>
+              <p className={textSecondaryClass}>
+                We maintain the highest standards of quality and attention to detail. Every vehicle receives meticulous care and professional treatment.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Gallery Section */}
-      <section id="gallery" className="py-20 bg-gray-50">
+      <section className={`${darkMode ? "bg-gray-800" : "bg-gray-50"} py-20 transition-colors duration-300`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-[#1a3a52] mb-12 text-center">Our Work</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className={`text-4xl font-bold text-center mb-12 ${textClass}`}>Our Work</h2>
+          <div className="grid md:grid-cols-3 gap-6">
             {GALLERY_IMAGES.map((image, index) => (
               <div key={index} className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
-                <img 
-                  src={image.url} 
-                  alt={image.alt}
-                  className="w-full h-64 object-cover hover:scale-105 transition duration-300"
-                />
+                <img src={image.url} alt={image.alt} className="w-full h-64 object-cover hover:scale-110 transition duration-300" />
               </div>
             ))}
           </div>
@@ -342,77 +378,63 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold mb-12 text-center">Get In Touch</h2>
+      <section id="contact" className={`${bgClass} py-20 transition-colors duration-300`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className={`text-4xl font-bold text-center mb-12 ${textClass}`}>Get In Touch</h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur">
-              <div className="flex items-center gap-4 mb-6">
-                <Phone className="text-amber-400" size={28} />
-                <div>
-                  <h3 className="font-bold text-lg">Phone</h3>
-                  <a href="tel:+12468506790" className="text-amber-300 hover:text-amber-200">
-                    +1 246 850 6790
-                  </a>
-                </div>
+          <div className="grid md:grid-cols-2 gap-12 mb-12">
+            {/* Contact Info */}
+            <div>
+              <div className="mb-8">
+                <h3 className={`text-xl font-bold mb-4 ${textClass}`}>Phone</h3>
+                <a href="tel:+12468506790" className="text-amber-400 hover:text-amber-500 text-lg">
+                  +1 246 850 6790
+                </a>
               </div>
-
-              <div className="flex items-center gap-4">
-                <Mail className="text-amber-400" size={28} />
-                <div>
-                  <h3 className="font-bold text-lg">Email</h3>
-                  <a href="mailto:dewizdetailing246@gmail.com" className="text-amber-300 hover:text-amber-200">
-                    dewizdetailing246@gmail.com
-                  </a>
-                </div>
+              <div className="mb-8">
+                <h3 className={`text-xl font-bold mb-4 ${textClass}`}>Email</h3>
+                <a href="mailto:dewizdetailing246@gmail.com" className="text-amber-400 hover:text-amber-500 text-lg">
+                  dewizdetailing246@gmail.com
+                </a>
+              </div>
+              <div className="mb-8">
+                <h3 className={`text-xl font-bold mb-4 ${textClass}`}>Address</h3>
+                <p className={textSecondaryClass}>
+                  6th Ave Austin Drive, Eden Lodge, Saint Michael, Barbados
+                </p>
+              </div>
+              <div>
+                <h3 className={`text-xl font-bold mb-4 ${textClass}`}>Follow us on social media</h3>
+                <a 
+                  href="https://www.facebook.com/dewiz246/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-400 hover:text-amber-500 font-semibold"
+                >
+                  Dewiz Auto Detailing
+                </a>
               </div>
             </div>
 
-            <div className="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur">
-              <div className="flex items-start gap-4">
-                <MapPin className="text-amber-400 mt-1" size={28} />
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Address</h3>
-                  <p className="text-gray-100">6th Ave Austin Drive, Eden Lodge, Saint Michael, Barbados</p>
-                </div>
-              </div>
+            {/* Map */}
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <iframe
+                width="100%"
+                height="400"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.8366046747466!2d-59.54847!3d13.19447!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c4a7d7d7d7d7d7d%3A0x7d7d7d7d7d7d7d7d!2s6th%20Ave%20Austin%20Drive%2C%20Eden%20Lodge%2C%20Saint%20Michael%2C%20Barbados!5e0!3m2!1sen!2s!4v1234567890"
+              ></iframe>
             </div>
-          </div>
-
-          {/* Map */}
-          <div className="rounded-lg overflow-hidden shadow-lg mb-8">
-            <iframe
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.5532847328!2d-59.5436!3d13.1939!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c4f7d8c8c8c8c8d%3A0x8c8c8c8c8c8c8c8c!2s6th%20Ave%20Austin%20Drive%2C%20Eden%20Lodge%2C%20Saint%20Michael%2C%20Barbados!5e0!3m2!1sen!2sbb!4v1234567890"
-            />
-          </div>
-
-          {/* Social Media */}
-          <div className="text-center">
-            <p className="text-gray-200 mb-4">Follow us on social media</p>
-            <a 
-              href="https://www.facebook.com/dewiz246" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold px-6 py-3 rounded-lg transition"
-            >
-              <Facebook size={20} />
-              Dewiz Auto Detailing
-            </a>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#0f1f2e] text-gray-400 py-8">
+      <footer className={`${darkMode ? "bg-gray-900" : "bg-gray-900"} text-white py-8 transition-colors duration-300`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p>&copy; 2026 Dewiz Auto Detailing. All rights reserved.</p>
+          <p>&copy; 2024 Dewiz Auto Detailing. All rights reserved.</p>
         </div>
       </footer>
     </div>
