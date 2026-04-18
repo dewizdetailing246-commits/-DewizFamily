@@ -28,7 +28,7 @@ const SERVICES = [
   },
   {
     name: "Interior Valet",
-    description: "Clean seats and Roof lining and carpets. Use of a steamer and apply a protectant to the dash and door panels. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (price based on 5 seat vehicles)",
+    description: "Clean seats and roof lining and carpets. Use of a steamer and apply a protectant to the dash and door panels. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (price based on 5 seat vehicles)",
     duration: "4 hrs",
     regular: 200,
     large: 200,
@@ -36,7 +36,7 @@ const SERVICES = [
   },
   {
     name: "Clean Vehicle Seats",
-    description: "Clean Vehicle seats. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (based on 5 seat vehicles).",
+    description: "Clean vehicle seats. Extremely soiled interiors may be subject to visual inspection before an estimate is provided. (based on 5 seat vehicles).",
     duration: "4 hrs",
     regular: 150,
     large: 150,
@@ -68,7 +68,7 @@ const SERVICES = [
   },
   {
     name: "Wash, Vacuum, Wax",
-    description: "External Wash + Vacuum + Apply protectant to dash and door trim protect paint with a wax.",
+    description: "External Wash + Vacuum + Apply protectant to dash and door trim to protect paint with a wax.",
     duration: "2 hrs",
     regular: 40,
     large: 60,
@@ -98,73 +98,80 @@ const GALLERY_IMAGES = [
   { url: "/manus-storage/dewiz_vehicle_01_red_isuzu_65840bc0.webp", alt: "Red Isuzu" },
   { url: "/manus-storage/dewiz_vehicle_02_white_car_64965ec5.webp", alt: "White Car" },
   { url: "/manus-storage/dewiz_vehicle_03_silver_car_6ef3e12f.webp", alt: "Silver Car" },
-  { url: "/manus-storage/dewiz_vehicle_04_red_car_cdefb85c.webp", alt: "Red Car" },
-  { url: "/manus-storage/dewiz_vehicle_05_orange_car_0d556aba.webp", alt: "Orange Car" },
-  { url: "/manus-storage/dewiz_vehicle_06_blue_car_58b293f7.webp", alt: "Blue Car" },
+  { url: "/manus-storage/dewiz_vehicle_04_red_car_b7c5f8e2.webp", alt: "Red Car" },
+  { url: "/manus-storage/dewiz_vehicle_05_orange_car_a1d2e3f4.webp", alt: "Orange Car" },
+  { url: "/manus-storage/dewiz_vehicle_06_blue_car_c9e1f2a3.webp", alt: "Blue Car" }
 ];
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [expandedService, setExpandedService] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: "smooth" });
-    setMobileMenuOpen(false);
-  };
 
   const filteredServices = selectedCategory === "All" 
     ? SERVICES 
     : SERVICES.filter(s => s.category === selectedCategory);
 
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setMobileMenuOpen(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#ffffff" }}>
-      {/* Navigation Bar */}
-      <nav className="sticky top-0 z-50 shadow-md" style={{ backgroundColor: "#1e3a5f" }}>
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-20">
             {/* Logo */}
-            <div className="flex-shrink-0">
-              <h1 className="text-2xl font-bold text-white">DEWIZ</h1>
-              <p className="text-xs text-gray-300">Auto Detailing</p>
+            <div className="flex items-center gap-3">
+              <img 
+                src="/manus-storage/dewiz_logo_main_6e6b8b75.webp" 
+                alt="Dewiz Logo" 
+                className="h-12 w-12 rounded-full"
+              />
+              <div className="text-white">
+                <div className="font-bold text-lg">DEWIZ</div>
+                <div className="text-xs text-amber-300">Auto Detailing</div>
+              </div>
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              <button
+            <div className="hidden md:flex items-center gap-8">
+              <button 
                 onClick={() => scrollToSection("services")}
-                className="text-gray-100 hover:text-white font-medium transition"
+                className="text-white hover:text-amber-300 transition"
               >
                 Services
               </button>
-              <button
+              <button 
                 onClick={() => scrollToSection("about")}
-                className="text-gray-100 hover:text-white font-medium transition"
+                className="text-white hover:text-amber-300 transition"
               >
                 About
               </button>
-              <button
+              <button 
                 onClick={() => scrollToSection("contact")}
-                className="text-gray-100 hover:text-white font-medium transition"
+                className="text-white hover:text-amber-300 transition"
               >
                 Contact
               </button>
-              <a
-                href="https://dewizautodetailing.setmore.com/"
-                target="_blank"
+              <a 
+                href="https://dewizautodetailing.setmore.com/" 
+                target="_blank" 
                 rel="noopener noreferrer"
-                className="px-6 py-2 rounded-lg hover:opacity-90 font-medium transition"
-                style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
+                className="bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold px-6 py-2 rounded-lg transition"
               >
                 Book Now
               </a>
             </div>
 
             {/* Mobile Menu Button */}
-            <button
+            <button 
+              className="md:hidden text-white"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden text-white hover:text-gray-200"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -172,31 +179,30 @@ export default function Home() {
 
           {/* Mobile Navigation */}
           {mobileMenuOpen && (
-            <div className="md:hidden pb-4 space-y-3">
-              <button
+            <div className="md:hidden pb-4 space-y-2">
+              <button 
                 onClick={() => scrollToSection("services")}
-                className="block w-full text-left px-4 py-2 text-gray-100 hover:bg-blue-700 rounded"
+                className="block w-full text-left px-4 py-2 text-white hover:bg-blue-700 rounded"
               >
                 Services
               </button>
-              <button
+              <button 
                 onClick={() => scrollToSection("about")}
-                className="block w-full text-left px-4 py-2 text-gray-100 hover:bg-blue-700 rounded"
+                className="block w-full text-left px-4 py-2 text-white hover:bg-blue-700 rounded"
               >
                 About
               </button>
-              <button
+              <button 
                 onClick={() => scrollToSection("contact")}
-                className="block w-full text-left px-4 py-2 text-gray-100 hover:bg-blue-700 rounded"
+                className="block w-full text-left px-4 py-2 text-white hover:bg-blue-700 rounded"
               >
                 Contact
               </button>
-              <a
-                href="https://dewizautodetailing.setmore.com/"
-                target="_blank"
+              <a 
+                href="https://dewizautodetailing.setmore.com/" 
+                target="_blank" 
                 rel="noopener noreferrer"
-                className="block w-full text-center px-4 py-2 rounded-lg font-medium"
-                style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
+                className="block w-full text-center bg-amber-400 hover:bg-amber-500 text-gray-900 font-semibold px-4 py-2 rounded transition"
               >
                 Book Now
               </a>
@@ -206,273 +212,207 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative text-white py-20 md:py-32" style={{ backgroundColor: "#1e3a5f" }}>
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              'url("data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E)',
-          }}
-        ></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-            DEWIZ AUTO DETAILING
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Professional Auto Detailing & Hand Car Wash Service
-          </p>
-          <a
-            href="https://dewizautodetailing.setmore.com/"
-            target="_blank"
+      <section className="relative bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] text-white py-24 overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 right-10 w-40 h-40 bg-amber-400 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-10 left-10 w-40 h-40 bg-amber-300 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6">DEWIZ AUTO DETAILING</h1>
+          <p className="text-xl md:text-2xl text-amber-300 mb-8 font-light">Auto Detailing Service</p>
+          <a 
+            href="https://dewizautodetailing.setmore.com/" 
+            target="_blank" 
             rel="noopener noreferrer"
-            className="inline-block px-8 py-4 rounded-lg font-bold text-lg hover:opacity-90 transition shadow-lg"
-            style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
+            className="inline-block bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold px-8 py-4 rounded-lg text-lg transition transform hover:scale-105"
           >
             Book Now
           </a>
         </div>
       </section>
 
-      {/* Main Content */}
-      <main className="flex-grow">
-        {/* Services Section */}
-        <section id="services" className="py-16 md:py-24 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center" style={{ color: "#1e3a5f" }}>
-              Our Services
-            </h2>
-            <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto text-lg">
-              Comprehensive auto detailing solutions tailored to your vehicle's needs
-            </p>
+      {/* Services Section */}
+      <section id="services" className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-[#1a3a52] mb-4">Our Services</h2>
+            <p className="text-gray-600 text-lg">Comprehensive auto detailing solutions tailored to your vehicle's needs</p>
+          </div>
 
-            {/* Service Category Filter */}
-            <div className="flex flex-wrap justify-center gap-3 mb-12">
-              {SERVICE_CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-6 py-2 rounded-full font-medium transition ${
-                    selectedCategory === category
-                      ? "text-white shadow-lg"
-                      : "bg-white text-gray-700 border border-gray-300 hover:border-gray-400"
-                  }`}
-                  style={
-                    selectedCategory === category
-                      ? { backgroundColor: "#1e3a5f" }
-                      : {}
-                  }
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
+          {/* Category Filter */}
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            {SERVICE_CATEGORIES.map(category => (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={`px-6 py-2 rounded-full font-semibold transition ${
+                  selectedCategory === category
+                    ? "bg-[#1a3a52] text-white"
+                    : "bg-white text-[#1a3a52] border-2 border-[#1a3a52] hover:bg-[#1a3a52] hover:text-white"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
 
-            {/* Services Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredServices.map((service, index) => (
-                <div
-                  key={index}
-                  className="bg-white rounded-lg shadow-md hover:shadow-lg transition border border-gray-200 overflow-hidden"
-                >
-                  {/* Service Header */}
-                  <div className="p-6 pb-4">
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-lg font-bold" style={{ color: "#1e3a5f" }}>
-                        {service.name}
-                      </h3>
-                      <span className="text-xs font-semibold px-3 py-1 rounded-full" style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}>
-                        {service.category}
-                      </span>
+          {/* Services Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredServices.map((service, index) => (
+              <div key={index} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition overflow-hidden border-t-4 border-amber-400">
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="text-xl font-bold text-[#1a3a52]">{service.name}</h3>
+                    <span className="bg-amber-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
+                      {service.category}
+                    </span>
+                  </div>
+                  
+                  <p className="text-gray-600 text-sm mb-4">{service.description}</p>
+                  
+                  <div className="mb-4 pb-4 border-b border-gray-200">
+                    <p className="text-sm font-semibold text-[#1a3a52]">Duration: {service.duration}</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                      <p className="text-xs text-gray-500 mb-1">Regular Vehicle</p>
+                      <p className="text-2xl font-bold text-[#1a3a52]">${service.regular}</p>
                     </div>
-                    <p className="text-sm text-gray-600 mb-4">
-                      {service.description}
-                    </p>
-                    <div className="flex justify-between items-center text-sm text-gray-600 mb-4">
-                      <span>Duration: {service.duration}</span>
+                    <div>
+                      <p className="text-xs text-gray-500 mb-1">Large Vehicle</p>
+                      <p className="text-2xl font-bold text-[#1a3a52]">${service.large}</p>
                     </div>
                   </div>
 
-                  {/* Pricing Section */}
-                  <div className="px-6 pb-6 border-t border-gray-200">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <p className="text-xs text-gray-600 font-semibold mb-1">Regular Vehicle</p>
-                        <p className="text-2xl font-bold" style={{ color: "#1e3a5f" }}>
-                          ${service.regular}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-600 font-semibold mb-1">Large Vehicle</p>
-                        <p className="text-2xl font-bold" style={{ color: "#1e3a5f" }}>
-                          ${service.large}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Book Button */}
-                  <div className="px-6 pb-6">
-                    <a
-                      href="https://dewizautodetailing.setmore.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block w-full text-center py-2 rounded-lg font-semibold transition hover:opacity-90"
-                      style={{ backgroundColor: "#d4af37", color: "#1e3a5f" }}
-                    >
-                      Book Service
-                    </a>
-                  </div>
+                  <a 
+                    href="https://dewizautodetailing.setmore.com/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-full bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] hover:from-[#2d5a7b] hover:to-[#1a3a52] text-white font-bold py-3 rounded-lg transition text-center"
+                  >
+                    Book Service
+                  </a>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="py-16 md:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center" style={{ color: "#1e3a5f" }}>
-              Why Choose Dewiz
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="rounded-lg p-8 border-l-4" style={{ backgroundColor: "#f5f5f5", borderColor: "#d4af37" }}>
-                <div className="text-4xl font-bold mb-4" style={{ color: "#d4af37" }}>📍</div>
-                <h3 className="text-2xl font-bold mb-3" style={{ color: "#1e3a5f" }}>
-                  Location-Based Service
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location.
-                </p>
               </div>
-              <div className="rounded-lg p-8 border-l-4" style={{ backgroundColor: "#f5f5f5", borderColor: "#d4af37" }}>
-                <div className="text-4xl font-bold mb-4" style={{ color: "#d4af37" }}>⭐</div>
-                <h3 className="text-2xl font-bold mb-3" style={{ color: "#1e3a5f" }}>
-                  Premium Quality
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  We maintain the highest standards of quality and attention to detail. Every vehicle receives meticulous care and professional treatment.
-                </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-[#1a3a52] mb-12 text-center">Why Choose Dewiz</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-gradient-to-br from-[#1a3a52] to-[#2d5a7b] text-white p-8 rounded-lg shadow-lg">
+              <div className="text-4xl mb-4">📍</div>
+              <h3 className="text-2xl font-bold mb-3">Location-Based Service</h3>
+              <p className="text-gray-100">Visit our facility for professional auto detailing. We provide premium services in a convenient, dedicated location.</p>
+            </div>
+
+            <div className="bg-gradient-to-br from-amber-400 to-amber-500 text-gray-900 p-8 rounded-lg shadow-lg">
+              <div className="text-4xl mb-4">⭐</div>
+              <h3 className="text-2xl font-bold mb-3">Premium Quality</h3>
+              <p className="text-gray-800">We maintain the highest standards of quality and attention to detail. Every vehicle receives meticulous care and professional treatment.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="gallery" className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-[#1a3a52] mb-12 text-center">Our Work</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {GALLERY_IMAGES.map((image, index) => (
+              <div key={index} className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                <img 
+                  src={image.url} 
+                  alt={image.alt}
+                  className="w-full h-64 object-cover hover:scale-105 transition duration-300"
+                />
               </div>
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Gallery Section */}
-        <section id="gallery" className="py-16 md:py-24 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center" style={{ color: "#1e3a5f" }}>
-              Our Work
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {GALLERY_IMAGES.map((image, index) => (
-                <div
-                  key={index}
-                  className="relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition group"
-                >
-                  <img
-                    src={image.url}
-                    alt={image.alt}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition"></div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="py-16 md:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center" style={{ color: "#1e3a5f" }}>
-              Get In Touch
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              {/* Contact Information */}
-              <div className="space-y-8">
-                <div className="flex items-start space-x-4">
-                  <Phone className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
-                  <div>
-                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
-                      Phone
-                    </h3>
-                    <a
-                      href="tel:+1246850690"
-                      className="text-gray-700 hover:font-semibold text-lg transition"
-                    >
-                      +1 246 850 6790
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <Mail className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
-                  <div>
-                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
-                      Email
-                    </h3>
-                    <a
-                      href="mailto:dewizdetailing246@gmail.com"
-                      className="text-gray-700 hover:font-semibold text-lg transition"
-                    >
-                      dewizdetailing246@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <MapPin className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
-                  <div>
-                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
-                      Address
-                    </h3>
-                    <p className="text-gray-700 text-lg">
-                      6th Ave Austin Drive, Eden Lodge, Saint Michael, Barbados
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <Facebook className="flex-shrink-0 mt-1" size={24} style={{ color: "#d4af37" }} />
-                  <div>
-                    <h3 className="text-xl font-bold mb-1" style={{ color: "#1e3a5f" }}>
-                      Follow Us
-                    </h3>
-                    <a
-                      href="https://www.facebook.com/dewiz246/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-700 hover:font-semibold transition"
-                    >
-                      Dewiz Auto Detailing
-                    </a>
-                  </div>
+      {/* Contact Section */}
+      <section id="contact" className="py-20 bg-gradient-to-r from-[#1a3a52] to-[#2d5a7b] text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold mb-12 text-center">Get In Touch</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur">
+              <div className="flex items-center gap-4 mb-6">
+                <Phone className="text-amber-400" size={28} />
+                <div>
+                  <h3 className="font-bold text-lg">Phone</h3>
+                  <a href="tel:+12468506790" className="text-amber-300 hover:text-amber-200">
+                    +1 246 850 6790
+                  </a>
                 </div>
               </div>
 
-              {/* Google Map */}
-              <div className="rounded-lg overflow-hidden shadow-lg h-96">
-                <iframe
-                  width="100%"
-                  height="100%"
-                  frameBorder={0}
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3786.7558088895!2d-59.54909!3d13.19456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c42c8d8c8d8c8d9%3A0x8d8d8d8d8d8d8d8d!2s6th%20Ave%20Austin%20Drive%2C%20Eden%20Lodge%2C%20Saint%20Michael%2C%20Barbados!5e0!3m2!1sen!2sbb!4v1234567890"
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
+              <div className="flex items-center gap-4">
+                <Mail className="text-amber-400" size={28} />
+                <div>
+                  <h3 className="font-bold text-lg">Email</h3>
+                  <a href="mailto:dewizdetailing246@gmail.com" className="text-amber-300 hover:text-amber-200">
+                    dewizdetailing246@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur">
+              <div className="flex items-start gap-4">
+                <MapPin className="text-amber-400 mt-1" size={28} />
+                <div>
+                  <h3 className="font-bold text-lg mb-2">Address</h3>
+                  <p className="text-gray-100">6th Ave Austin Drive, Eden Lodge, Saint Michael, Barbados</p>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-      </main>
+
+          {/* Map */}
+          <div className="rounded-lg overflow-hidden shadow-lg mb-8">
+            <iframe
+              width="100%"
+              height="400"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.5532847328!2d-59.5436!3d13.1939!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c4f7d8c8c8c8c8d%3A0x8c8c8c8c8c8c8c8c!2s6th%20Ave%20Austin%20Drive%2C%20Eden%20Lodge%2C%20Saint%20Michael%2C%20Barbados!5e0!3m2!1sen!2sbb!4v1234567890"
+            />
+          </div>
+
+          {/* Social Media */}
+          <div className="text-center">
+            <p className="text-gray-200 mb-4">Follow us on social media</p>
+            <a 
+              href="https://www.facebook.com/dewiz246" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold px-6 py-3 rounded-lg transition"
+            >
+              <Facebook size={20} />
+              Dewiz Auto Detailing
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
-      <footer className="py-8 text-white" style={{ backgroundColor: "#1e3a5f" }}>
+      <footer className="bg-[#0f1f2e] text-gray-400 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-gray-300">
-            &copy; 2026 Dewiz Auto Detailing. All rights reserved.
-          </p>
+          <p>&copy; 2026 Dewiz Auto Detailing. All rights reserved.</p>
         </div>
       </footer>
     </div>
