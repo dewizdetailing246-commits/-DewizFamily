@@ -89,20 +89,20 @@
 
 
 ## Logo and Gallery Image Update
-- [ ] Receive and save Dewiz Auto Detailing logo from user
-- [ ] Receive and save 6 "Our Work" gallery photos from user
-- [ ] Save all images locally in `/client/public/images/`
-- [ ] Update website code to reference new logo and gallery images
-- [ ] Upload images to S3 storage for backup
-- [ ] Test logo displays in navigation bar
-- [ ] Test logo displays in hero section
-- [ ] Test all 6 gallery photos load in "Our Work" section
-- [ ] Test all "Book Now" buttons function correctly
-- [ ] Test all "Book Service" buttons function correctly
-- [ ] Test dark mode toggle
-- [ ] Test navigation links (Services, About, Contact)
-- [ ] Test mobile responsiveness
-- [ ] Test contact information displays correctly
-- [ ] Test embedded Google Map
-- [ ] Verify no broken images or 404 errors
-- [ ] Create final checkpoint
+- [x] Receive and save Dewiz Auto Detailing logo from user
+- [x] Receive and save 6 "Our Work" gallery photos from user
+- [x] Save all images locally in `/client/public/images/`
+- [x] Update website code to reference new logo and gallery images
+- [x] Upload images to S3 storage for backup
+- [x] Test logo displays in navigation bar
+- [x] Test logo displays in hero section
+- [x] Test all 6 gallery photos load in "Our Work" section
+- [x] Test all "Book Now" buttons function correctly
+- [x] Test all "Book Service" buttons function correctly
+- [x] Test dark mode toggle
+- [x] Test navigation links (Services, About, Contact)
+- [x] Test mobile responsiveness
+- [x] Test contact information displays correctly
+- [x] Test embedded Google Map
+- [x] Verify no broken images or 404 errors
+- [x] Create final checkpoint
