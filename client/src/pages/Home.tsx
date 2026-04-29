@@ -109,9 +109,7 @@ const GALLERY_IMAGES = [
   { url: "/images/OrangeIsuzu.jpg", alt: "Orange Isuzu" },
   { url: "/images/BlackMG.jpg", alt: "Black MG" },
   { url: "/images/RedHondaVezel.jpg", alt: "Red Honda Vezel" },
-  { url: "/images/BlueIsuzu.jpg", alt: "Blue Isuzu" },
-  { url: "/images/vehicle_03.webp", alt: "Vehicle Detail 3" },
-  { url: "/images/vehicle_04.webp", alt: "Vehicle Detail 4" }
+  { url: "/images/BlueIsuzu.jpg", alt: "Blue Isuzu" }
 ];
 
 export default function Home() {
@@ -149,9 +147,9 @@ export default function Home() {
             {/* Logo */}
             <div className="flex items-center gap-3">
               <img 
-                src="/manus-storage/dewiz_brand_logo_f0f37259.webp" 
+                src="/manus-storage/dewiz_logo_final_054d306c.webp" 
                 alt="Dewiz Logo" 
-                className="h-12 w-12 rounded-full"
+                className="h-12 w-12"
               />
               <div className="text-white">
                 <div className="font-bold text-lg">DEWIZ</div>
@@ -256,7 +254,7 @@ export default function Home() {
             {/* Left: Brand Logo */}
             <div className="flex-1 flex justify-center">
               <img 
-                src="/manus-storage/dewiz_brand_logo_f0f37259.webp" 
+                src="/manus-storage/dewiz_logo_final_054d306c.webp" 
                 alt="Dewiz Auto Detailing Brand Logo" 
                 className="max-w-sm w-full h-auto"
               />
