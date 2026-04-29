@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>manus-storage-prod</BucketName><RequestId>F68WT93Z1RZK5QZS</RequestId><HostId>OBGj6kBMy/EymYTXyiDwsKYLkp+QqunSGtYgSnQx9Y99ZTv2ye1OR8VpG08BrncH72n9/k2DVclcqKYDXF6v+aoi3jugzJ3Sh2orCXS7sB4=</HostId></Error>

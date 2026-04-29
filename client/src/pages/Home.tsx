@@ -106,12 +106,12 @@ const SERVICES = [
 const SERVICE_CATEGORIES = ["All", "Coatings", "Full Service", "Interior", "Correction", "Standard"];
 
 const GALLERY_IMAGES = [
-  { url: "/manus-storage/dewiz_vehicle_01_red_isuzu_65840bc0.webp", alt: "Red Isuzu" },
-  { url: "/manus-storage/dewiz_vehicle_02_white_car_64965ec5.webp", alt: "White Car" },
-  { url: "/manus-storage/dewiz_vehicle_03_silver_car_6ef3e12f.webp", alt: "Silver Car" },
-  { url: "/manus-storage/dewiz_vehicle_04_red_car_b7c5f8e2.webp", alt: "Red Car" },
-  { url: "/manus-storage/dewiz_vehicle_05_orange_car_a1d2e3f4.webp", alt: "Orange Car" },
-  { url: "/manus-storage/dewiz_vehicle_06_blue_car_c9e1f2a3.webp", alt: "Blue Car" }
+  { url: "/images/vehicle_01.webp", alt: "Red Isuzu" },
+  { url: "/images/vehicle_02.webp", alt: "White Car" },
+  { url: "/images/vehicle_03.webp", alt: "Silver Car" },
+  { url: "/images/vehicle_04.webp", alt: "Red Car" },
+  { url: "/images/vehicle_05.webp", alt: "Orange Car" },
+  { url: "/images/vehicle_06.webp", alt: "Blue Car" }
 ];
 
 export default function Home() {
@@ -149,7 +149,7 @@ export default function Home() {
             {/* Logo */}
             <div className="flex items-center gap-3">
               <img 
-                src="/manus-storage/dewiz_logo_main_6e6b8b75.webp" 
+                src="/images/dewiz_logo_main.webp" 
                 alt="Dewiz Logo" 
                 className="h-12 w-12 rounded-full"
               />
@@ -256,7 +256,7 @@ export default function Home() {
             {/* Left: Brand Logo */}
             <div className="flex-1 flex justify-center">
               <img 
-                src="/manus-storage/20221022_142215(1)_aca10989.png" 
+                src="/images/brand_logo.png" 
                 alt="Dewiz Auto Detailing Brand Logo" 
                 className="max-w-sm w-full h-auto"
               />
